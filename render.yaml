@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: hospital-bid-crawler
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+
+  - type: cron
+    name: hospital-bid-cron
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    schedule: "0 5 * * 2,5"  # UTC 05:00 화/금 = KST 14:00
+    startCommand: python cron_crawl.py
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.0"

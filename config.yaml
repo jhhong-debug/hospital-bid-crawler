@@ -1,0 +1,63 @@
+schedule:
+  cron: "0 14 * * 2,5"  # 매주 화요일, 금요일 오후 2시 (주 2회)
+
+keywords:
+  - 간병
+  - 간병인
+  - 통합간병
+  - 공동간병
+  - 간병서비스
+
+scraping:
+  max_concurrent: 3
+  request_interval_sec: 2
+  timeout_sec: 30
+  max_retries: 2
+  pages_to_scan: 3  # 하드 상한. early-stop이 먼저 동작할 수 있음
+
+hospitals:
+  - name: "부산대학교한방병원"
+    url: "https://www.pnukh.or.kr/pnukh/hospital/bidding-info.do"
+    type: static
+    encoding: auto
+    robots_allowed: true
+    selectors:
+      list: "table tbody tr"
+      title: "td:nth-child(2) a"
+      date: "td:nth-child(4)"
+      link: "td:nth-child(2) a"
+    pagination:
+      type: offset
+      param: "article.offset"
+      limit_param: "articleLimit"
+      limit: 10
+
+  - name: "양산부산대학교병원"
+    url: "https://www.pnuyh.or.kr/pnuyh/hospital/bidding-information.do"
+    type: static
+    encoding: auto
+    robots_allowed: true
+    selectors:
+      list: "table tbody tr"
+      title: "td:nth-child(2) a"
+      date: "td:nth-child(4)"
+      link: "td:nth-child(2) a"
+    pagination:
+      type: offset
+      param: "article.offset"
+      limit_param: "articleLimit"
+      limit: 10
+
+notification:
+  enabled: false
+  channel: slack
+  slack_webhook_url: "${SLACK_WEBHOOK_URL}"
+
+output:
+  directory: "./output"
+  history_file: "./data/history.csv"
+
+data_retention:
+  output_days: 90
+  log_days: 30
+  history_archive: quarterly

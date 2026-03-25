@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+output/
+data/
+logs/
+.omc/
+*.tmp
+.venv/
+venv/
+node_modules/
+.vercel/
